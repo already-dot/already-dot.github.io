@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>alrea.dy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --text-primary: #1a1a1a;
+      --text-secondary: #666;
+      --text-tertiary: #aaa;
+      --border: #e8e8e8;
+      --bg: #fff;
+      --accent: #1a1a1a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text-primary: #f0f0f0;
+        --text-secondary: #999;
+        --text-tertiary: #555;
+        --border: #2a2a2a;
+        --bg: #111;
+        --accent: #f0f0f0;
+      }
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 6rem;
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4.5rem;
+    }
+
+    .nav-logo {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 4rem;
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 14px;
+      line-height: 1.95;
+      color: var(--text-secondary);
+    }
+
+    /* Subscribe */
+    .subscribe-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 1.75rem;
+    }
+
+    .subscribe-form input {
+      flex: 1;
+      font-size: 13px;
+      font-family: 'Noto Sans KR', sans-serif;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .subscribe-form input::placeholder { color: var(--text-tertiary); }
+    .subscribe-form input:focus { border-color: var(--text-secondary); }
+
+    .subscribe-form button {
+      font-size: 13px;
+      font-family: 'Noto Sans KR', sans-serif;
+      padding: 10px 20px;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--bg);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+
+    .subscribe-form button:hover { opacity: 0.75; }
+
+    /* Posts */
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 1.25rem;
+    }
+
+    .post-list { display: flex; flex-direction: column; }
+
+    .post-item {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      display: block;
+      transition: opacity 0.15s;
+    }
+
+    .post-item:first-of-type { border-top: 1px solid var(--border); }
+    .post-item:hover { opacity: 0.55; }
+
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-bottom: 0.35rem;
+    }
+
+    .post-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--text-primary);
+      line-height: 1.5;
+      margin-bottom: 0.35rem;
+    }
+
+    .post-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* About */
+    .about {
+      margin-top: 4.5rem;
+    }
+
+    .about h2 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .about p {
+      font-size: 14px;
+      line-height: 1.95;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 5rem;
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .wrap { padding: 2rem 1.25rem 5rem; }
+      .hero h1 { font-size: 22px; }
+      .subscribe-form { flex-direction: column; }
+      .subscribe-form button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <nav>
+      <a href="/" class="nav-logo">alrea.dy</a>
+      <div class="nav-links">
+        <a href="#">홈</a>
+        <a href="#about">소개</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <h1>안녕하세요 :)</h1>
+      <p>
+        alrea.dy의 블로그입니다.<br>
+        생각을 자유롭게 기록하는 공간이에요.<br>
+        구독하시면 새 글을 이메일로 받아보실 수 있어요.
+      </p>
+      <div class="subscribe-form">
+        <input type="email" placeholder="이메일 주소를 입력해주세요" />
+        <button>구독하기</button>
+      </div>
+    </section>
+
+    <div class="section-label">글</div>
+
+    <div class="post-list">
+      <a href="#" class="post-item">
+        <div class="post-meta">2026. 03. 22 &nbsp;·&nbsp; 8분</div>
+        <div class="post-title">첫 번째 글 제목을 여기에 써보세요</div>
+        <div class="post-desc">글의 짧은 소개나 첫 문장을 여기에 넣으면 독자가 클릭하고 싶어져요.</div>
+      </a>
+      <a href="#" class="post-item">
+        <div class="post-meta">2026. 02. 10 &nbsp;·&nbsp; 12분</div>
+        <div class="post-title">두 번째 글 제목을 여기에 써보세요</div>
+        <div class="post-desc">어떤 고민에서 이 글이 시작됐는지 한 줄로 적어두면 좋아요.</div>
+      </a>
+      <a href="#" class="post-item">
+        <div class="post-meta">2026. 01. 05 &nbsp;·&nbsp; 6분</div>
+        <div class="post-title">세 번째 글 제목을 여기에 써보세요</div>
+        <div class="post-desc">독자에게 전하고 싶은 메시지를 담은 짧은 한 줄을 써보세요.</div>
+      </a>
+    </div>
+
+    <section class="about" id="about">
+      <h2>소개</h2>
+      <p>
+        여기에 자기소개를 자유롭게 적어두세요.<br>
+        어떤 일을 하는지, 왜 글을 쓰는지, 어떤 주제에 관심 있는지 등을<br>
+        편하게 남겨두면 독자가 더 친근하게 느낄 수 있어요.
+      </p>
+    </section>
+
+    <footer>alrea.dy © 2026</footer>
+
+  </div>
+</body>
+</html>
